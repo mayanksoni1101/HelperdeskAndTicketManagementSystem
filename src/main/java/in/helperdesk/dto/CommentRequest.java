@@ -1,5 +1,8 @@
 package in.helperdesk.dto;
 
-public record CommentRequest (){
+public record CommentRequest (
+		String comment,
+		Long userId
+		){
 
 }

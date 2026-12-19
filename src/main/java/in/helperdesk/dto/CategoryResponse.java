@@ -1,5 +1,9 @@
 package in.helperdesk.dto;
 
-public record CategoryResponse() {
+public record CategoryResponse(
+		Long id,
+		String name,
+		String description
+		) {
 
 }

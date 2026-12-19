@@ -1,5 +1,13 @@
 package in.helperdesk.dto;
 
-public record CommentResponse() {
+import java.time.Instant;
+
+public record CommentResponse(
+		Long id,
+		String comment,
+		Long ticketId,
+		Long userId,
+		Instant createdAt
+		) {
 
 }
