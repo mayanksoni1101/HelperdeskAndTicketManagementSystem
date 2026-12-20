@@ -1,6 +1,7 @@
 package in.helperdesk.entity;
 
 import in.helperdesk.enums.UserRole;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -23,10 +24,16 @@ public class User {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@Column(nullable = false , length = 50)
 	private String name;
+	
+	@Column(nullable = false , length = 100)
 	private String email;
+	
 	@Enumerated(value = EnumType.STRING)
 	private UserRole role;
+	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "team_id")
 	private Team team;

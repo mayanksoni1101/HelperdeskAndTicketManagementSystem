@@ -20,10 +20,12 @@ import lombok.Setter;
 @Entity
 @Table(name = "comments")
 public class Comment {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
+	@Column(nullable = false , length = 100)
 	private String comment;
 	
 	@ManyToOne(fetch = FetchType.LAZY)

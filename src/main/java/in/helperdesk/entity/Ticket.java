@@ -29,8 +29,10 @@ public class Ticket {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
+	@Column(nullable = false , length = 50)
 	private String title;
 	
+	@Column(nullable = false , length = 200)
 	private String description;
 	
 	@Enumerated(value = EnumType.STRING)
@@ -47,7 +49,7 @@ public class Ticket {
     @JoinColumn(name = "assigned_to")
     private User assignedTo;
 
-	@Column(name = "created_at")
+	@Column(name = "created_at" , updatable = false)
 	private Instant createdAt;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
