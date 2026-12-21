@@ -15,6 +15,8 @@ import in.helperdesk.dto.UserRequest;
 import in.helperdesk.dto.UserResponse;
 import in.helperdesk.entity.Team;
 import in.helperdesk.entity.User;
+import in.helperdesk.exception.DuplicateEmailException;
+import in.helperdesk.exception.NotFoundException;
 import in.helperdesk.repository.TeamRepository;
 import in.helperdesk.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -26,6 +28,11 @@ public class UserService {
 	private TeamRepository teamRepository;
 	
 	public ApiResponse<UserResponse> registerUser(UserRequest userRequest) {
+		
+		if(userRepository.existsByEmail(userRequest.email().trim())) {
+			throw new DuplicateEmailException("User with email : " + userRequest.email().trim() + " already exits !!!");
+		}
+		
 		User user = new User();
 		user.setName(userRequest.name());
 		user.setRole(userRequest.role());
@@ -34,7 +41,7 @@ public class UserService {
 		user.setTeam(team);
 		user.setEmail(userRequest.email());
 		userRepository.save(user);
-		ApiResponse<UserResponse> userResponse = new ApiResponse<UserResponse>(HttpStatus.CREATED.value(), Instant.now(), "New User Created as " + user.getRole(), mapToUserResponse(user),null);
+		ApiResponse<UserResponse> userResponse = new ApiResponse<UserResponse>(HttpStatus.CREATED.value(), Instant.now(), "New User Created as " + user.getRole(), mapToUserResponse(user));
 		return userResponse;
 	}
 	
@@ -48,13 +55,46 @@ public class UserService {
 				);
 	}
 	
-	public ApiResponse<UserResponse> getAllUsers(int page,int size){
+	public ApiResponse<List<UserResponse>> getAllUsers(int page,int size){
 		Page<User> pageResponse = userRepository.findAll(PageRequest.of(page, size));
 		List<UserResponse> response = new ArrayList<UserResponse>();
 		for(User user : pageResponse.getContent()) {
 			response.add(mapToUserResponse(user));
 		}
-		ApiResponse<UserResponse> users = new ApiResponse<UserResponse>(HttpStatus.FOUND.value(), Instant.now(), "Users in the database...",null , response);
+		ApiResponse<List<UserResponse>> users = new ApiResponse<List<UserResponse>>(HttpStatus.FOUND.value(), Instant.now(), "Users in the database...", response);
 		return users;
 	}
-}
+	
+	public ApiResponse<UserResponse> getUserById(Long id){
+		Optional<User> response = userRepository.findById(id);
+		if(response.isEmpty()) {
+			throw new NotFoundException("User with Id : " + id + " is not found !!!");
+		}
+		return new ApiResponse<UserResponse>(HttpStatus.FOUND.value(), Instant.now(), "User found with Id : " + id, mapToUserResponse(response.get()));
+	}
+
+	public ApiResponse<UserResponse> deleteUserById(Long id) {
+		Optional<User> response = userRepository.findById(id);
+		if(response.isEmpty()) {
+			throw new NotFoundException("User with Id : " + id + " is not found for deletion!!!");
+		}
+		userRepository.deleteById(id);
+		return new ApiResponse<UserResponse>(HttpStatus.GONE.value(), Instant.now(), "User with id : " + id + " is deleted...", mapToUserResponse(response.get()));
+	}
+
+	public ApiResponse<UserResponse> updateUser(Long id, UserRequest userRequest) {
+		Optional<User> optionalResponse = userRepository.findById(id);
+		if(optionalResponse.isEmpty()) {
+			throw new NotFoundException("User with id : " + id + " not found for updation...");
+		}
+		User user = optionalResponse.get();
+		user.setName(userRequest.name());
+		user.setRole(userRequest.role());
+		Optional<Team> teamOptinal = teamRepository.findById(userRequest.teamId());
+		Team team = teamOptinal.get();
+		user.setTeam(team);
+		user.setEmail(userRequest.email());
+		userRepository.save(user);
+		return new ApiResponse<UserResponse>(HttpStatus.OK.value(), Instant.now(), "User with id : " + id + " is updated Successfully...", mapToUserResponse(user));
+	}
+} 
