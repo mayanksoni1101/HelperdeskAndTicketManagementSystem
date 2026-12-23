@@ -36,8 +36,9 @@ public class UserService {
 		User user = new User();
 		user.setName(userRequest.name());
 		user.setRole(userRequest.role());
-		Optional<Team> teamOptinal = teamRepository.findById(userRequest.teamId());
-		Team team = teamOptinal.get();
+		Team team = teamRepository.findById(userRequest.teamId()).orElseThrow(() -> new NotFoundException(
+		        "Team not found with id: " + userRequest.teamId()
+		    ));
 		user.setTeam(team);
 		user.setEmail(userRequest.email());
 		userRepository.save(user);
@@ -93,8 +94,11 @@ public class UserService {
 		Optional<Team> teamOptinal = teamRepository.findById(userRequest.teamId());
 		Team team = teamOptinal.get();
 		user.setTeam(team);
-		if(userRepository.existsByEmail(userRequest.email().trim())) {
-			throw new DuplicateEmailException("User with email : " + userRequest.email().trim() + " already exits !!!");
+		if (userRepository.existsByEmailAndIdNot(
+		        userRequest.email().trim(), id)) {
+		    throw new DuplicateEmailException(
+		        "Email already exists: " + userRequest.email()
+		    );
 		}
 		user.setEmail(userRequest.email());
 		userRepository.save(user);

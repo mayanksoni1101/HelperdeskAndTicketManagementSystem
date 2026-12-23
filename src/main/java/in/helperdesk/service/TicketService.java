@@ -139,7 +139,7 @@ public class TicketService {
 		}
 		Optional<User> agent = userRepository.findById(assignTicketRequest.agentId());
 		if(agent.isEmpty()) {
-			throw new NotFoundException("Agent with id : " + id + " not found !!!");
+			throw new NotFoundException("Agent with id : " + assignTicketRequest.agentId() + " not found !!!");
 		}
 		if (agent.get().getRole() != UserRole.SUPPORT_AGENT) {
 		    throw new IllegalArgumentException(
