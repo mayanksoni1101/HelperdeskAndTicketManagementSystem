@@ -204,6 +204,54 @@ Once the application is running, try:
 http://localhost:8080/swagger-ui/index.html
 ```
 
+## 🧪 API Testing with Bruno
+
+This project uses **[Bruno](https://www.usebruno.com/)** for developing, organizing, and testing REST APIs.
+
+The Bruno API collection is included in this repository, allowing developers to import and execute API requests directly.
+
+### 📁 API Collection Structure
+
+The collection contains 27 API requests organized around the following modules:
+
+| Module | Available Operations |
+|---|---|
+| User Management | Create, Read, Update, Delete |
+| Team Management | Create, Read, Update, Delete |
+| Category Management | Create, Read, Update, Delete |
+| Ticket Management | Create, Read, Update, Delete, Assign, Update Status, Update Priority |
+| Comment Management | Create, Read, Read by Ticket ID, Delete |
+
+### 🚀 How to Import the Collection
+
+1. Install [Bruno](https://www.usebruno.com/downloads).
+2. Clone this GitHub repository.
+3. Open Bruno.
+4. Select **Open Collection**.
+5. Browse to the `bruno` collection directory.
+6. Open the `HelperDeskManagement API Collection`.
+7. Start the Spring Boot application.
+8. Execute the API requests.
+
+### ⚙️ API Configuration
+
+The current collection uses the following local API base URL:
+
+```text
+http://localhost:8080
+```
+
+Make sure the Spring Boot application is running before executing requests.
+
+### 📝 Testing Notes
+
+- Some requests depend on existing database records.
+- Create the required users, teams, and categories before creating tickets.
+- Use valid database IDs when testing update, delete, assignment, and comment operations.
+- Pagination is supported by the collection's list requests.
+
+
+
 ## 🎯 Learning Objectives
 
 Through this project, I am working on:
