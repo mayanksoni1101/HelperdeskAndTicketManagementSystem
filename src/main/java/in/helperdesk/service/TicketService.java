@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import in.helperdesk.controller.ApiResponse;
 import in.helperdesk.dto.AssignTicketRequest;
+import in.helperdesk.dto.TicketPriorityRequest;
 import in.helperdesk.dto.TicketRequest;
 import in.helperdesk.dto.TicketResponse;
 import in.helperdesk.dto.TicketStatusRequest;
@@ -143,5 +144,17 @@ public class TicketService {
 		ticket.setAssignedTo(agent.get());
 		ticketRepository.save(ticket);
 		return new ApiResponse<TicketResponse>(HttpStatus.OK.value(), Instant.now(), "Agent with id : " + agent.get().getId() + " is assigned to ticket with id : " + id, mapToTicketResponse(response.get()));
+	}
+
+
+	public ApiResponse<TicketResponse> updateTicketPriorityById(Long id, TicketPriorityRequest ticketPriorityRequest) {
+		Optional<Ticket> response = ticketRepository.findById(id);
+		if(response.isEmpty()) {
+			throw new NotFoundException("Ticket with id : " + id + " not found for changing priority !!!");
+		}
+		Ticket ticket = response.get();
+		ticket.setPriority(ticketPriorityRequest.priority());
+		ticketRepository.save(ticket);
+		return new ApiResponse<TicketResponse>(HttpStatus.OK.value(), Instant.now(), "Priority changed for ticket with id : " + id, mapToTicketResponse(ticket));
 	}
 }

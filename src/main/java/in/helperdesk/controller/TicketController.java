@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import in.helperdesk.dto.AssignTicketRequest;
+import in.helperdesk.dto.TicketPriorityRequest;
 import in.helperdesk.dto.TicketRequest;
 import in.helperdesk.dto.TicketResponse;
 import in.helperdesk.dto.TicketStatusRequest;
@@ -62,6 +63,12 @@ public class TicketController {
 	@PatchMapping("/{id}/assign")
 	public ApiResponse<TicketResponse> updateTicketAssignedTo(@PathVariable Long id , @RequestBody AssignTicketRequest assignTicketRequest){
 		return ticketService.updateTicketAssignedTo(id,assignTicketRequest);
+	}
+	
+	@PatchMapping("/{id}/priority")
+	@ResponseStatus(code = HttpStatus.OK)
+	public ApiResponse<TicketResponse> updateTicketPriorityById(@PathVariable Long id , @RequestBody TicketPriorityRequest ticketPriorityRequest){
+		return ticketService.updateTicketPriorityById(id,ticketPriorityRequest);
 	}
 	
 	@DeleteMapping("/{id}")
