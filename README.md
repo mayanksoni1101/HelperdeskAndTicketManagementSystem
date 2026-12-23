@@ -1,157 +1,256 @@
 # Helpdesk and Ticket Management System
 
-A backend REST API application built using **Java, Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL** to manage helpdesk operations, user accounts, support tickets, ticket assignments, and comments.
+A backend REST API project built with **Java 25, Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL**. The application is designed to manage users, teams, ticket categories, support tickets, and ticket comments.
 
-The goal of this project is to simplify support ticket management by providing structured APIs for creating, tracking, assigning, and managing support requests.
+The repository also includes an API collection that can be opened and used with **Bruno** to test the application's REST endpoints.
 
-## 🚀 Technologies Used
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Technology Stack](#technology-stack)
+- [Features](#features)
+- [Project Architecture](#project-architecture)
+- [API Endpoints](#api-endpoints)
+- [API Testing with Bruno](#api-testing-with-bruno)
+- [Getting Started](#getting-started)
+- [Database Configuration](#database-configuration)
+- [Running the Application](#running-the-application)
+- [API Documentation](#api-documentation)
+- [Future Enhancements](#future-enhancements)
+- [Author](#author)
+
+## Project Overview
+
+The Helpdesk and Ticket Management System provides REST APIs for handling support requests. Users can be managed, tickets can be created and categorized, and tickets can be assigned to support agents. The application also supports comments on tickets and updates to ticket status and priority.
+
+This project is being developed to practise backend application development, REST API design, layered architecture, database relationships, validation, and exception handling using the Spring ecosystem.
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Java 25 | Programming Language |
-| Spring Boot 4.x | Backend Framework |
-| Spring Web MVC | REST API Development |
-| Spring Data JPA | Database Operations |
-| Hibernate | ORM Framework |
-| PostgreSQL | Relational Database |
-| Maven | Dependency Management |
-| Jakarta Validation | Request Validation |
-| Lombok | Boilerplate Code Reduction |
-| Springdoc OpenAPI | API Documentation |
-| Eclipse IDE | Development Environment |
+| Java 25 | Programming language |
+| Spring Boot 4.x | Backend application framework |
+| Spring Web MVC | REST API development |
+| Spring Data JPA | Data access and repository layer |
+| Hibernate | Object-relational mapping |
+| PostgreSQL | Relational database |
+| Maven | Build and dependency management |
+| Jakarta Validation | Request validation |
+| Lombok | Boilerplate code reduction |
+| Springdoc OpenAPI | API documentation |
+| Bruno | API development and testing |
+| Eclipse IDE | Development environment |
 
-## ✨ Features
+## Features
 
-### 1. User Management
-- Register and manage users.
+### User Management
+- Create users.
+- Retrieve all users with pagination.
+- Retrieve a user by ID.
 - Update user information.
-- Retrieve users by ID and retrieve all users.
-- Check for duplicate email addresses.
+- Delete users.
 - Associate users with teams.
+- Check for duplicate email addresses.
 
-### 2. Team Management
-- Create and manage teams.
-- Retrieve team information.
-- Update and delete teams.
+### Team Management
+- Create teams.
+- Retrieve all teams with pagination.
+- Retrieve a team by ID.
+- Update teams.
+- Delete teams.
 
-### 3. Category Management
-- Create and manage ticket categories.
-- Retrieve category information.
-- Update and delete categories.
+### Category Management
+- Create ticket categories.
+- Retrieve all categories with pagination.
+- Retrieve a category by ID.
+- Update categories.
+- Delete categories.
 
-### 4. Ticket Management
+### Ticket Management
 - Create support tickets.
-- Retrieve tickets by ID and retrieve all tickets.
-- Update ticket information.
-- Manage ticket status and priority.
+- Retrieve all tickets with pagination.
+- Retrieve a ticket by ID.
+- Update ticket details.
+- Delete tickets.
 - Assign tickets to support agents.
+- Update ticket status.
+- Update ticket priority.
 
-### 5. Comment Management
+### Comment Management
 - Add comments to tickets.
-- Retrieve and manage ticket comments.
+- Retrieve all comments with pagination.
+- Retrieve comments for a particular ticket.
+- Delete comments.
 
-### 6. Exception Handling and Validation
-- Centralized exception handling using `@RestControllerAdvice`.
-- Custom exception handling.
-- Request validation using Jakarta Validation.
-- Handles invalid request bodies and controller method parameters.
-- Consistent API response structure.
+### Validation and Exception Handling
+- Validate incoming request data using Jakarta Validation.
+- Handle application exceptions centrally using `@RestControllerAdvice`.
+- Return structured API responses for handled exceptions.
+- Handle invalid request-body and controller-parameter validation.
 
-### 7. Pagination
-- Pagination support for retrieving records.
-- Configurable page number and page size.
+## Project Architecture
 
-## 🏗️ Project Architecture
-
-The application follows a layered architecture to maintain separation of concerns.
+The application follows a layered architecture:
 
 ```text
-Controller Layer
-       |
-       v
-Service Layer
-       |
-       v
-Repository Layer
-       |
-       v
-PostgreSQL Database
+Client (Bruno / Postman)
+          |
+          v
+    Controller Layer
+          |
+          v
+      Service Layer
+          |
+          v
+    Repository Layer
+          |
+          v
+   PostgreSQL Database
 ```
 
-**Controller Layer:** Handles incoming HTTP requests and returns API responses.
+- **Controller layer:** Receives HTTP requests and exposes REST endpoints.
+- **Service layer:** Contains application and business logic.
+- **Repository layer:** Performs database operations using Spring Data JPA.
+- **Entity layer:** Represents persistent application data and relationships.
+- **DTO layer:** Defines request and response data structures.
+- **Exception layer:** Handles application exceptions centrally.
 
-**Service Layer:** Contains business logic and application operations.
+## API Endpoints
 
-**Repository Layer:** Handles database interactions using Spring Data JPA.
+The following endpoints are represented in the included Bruno collection. The base URL used by the collection is `http://localhost:8080`.
 
-**Entity Layer:** Represents database tables and entity relationships.
+### Users
 
-**DTO Layer:** Handles request and response data transfer.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/users` | Create a user |
+| GET | `/api/users?page=0&size=10` | Get users (paginated) |
+| GET | `/api/users/{id}` | Get a user by ID |
+| PUT | `/api/users/{id}` | Update a user |
+| DELETE | `/api/users/{id}` | Delete a user |
 
-**Exception Layer:** Centralizes application exception handling.
+### Teams
 
-## 📂 Project Structure
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/teams` | Create a team |
+| GET | `/api/teams?page=0&size=10` | Get teams (paginated) |
+| GET | `/api/teams/{id}` | Get a team by ID |
+| PUT | `/api/teams/{id}` | Update a team |
+| DELETE | `/api/teams/{id}` | Delete a team |
+
+### Categories
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/categories` | Create a category |
+| GET | `/api/categories?page=0&size=10` | Get categories (paginated) |
+| GET | `/api/categories/{id}` | Get a category by ID |
+| PUT | `/api/categories/{id}` | Update a category |
+| DELETE | `/api/categories/{id}` | Delete a category |
+
+### Tickets
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/tickets` | Create a ticket |
+| GET | `/api/tickets?page=0&size=10` | Get tickets (paginated) |
+| GET | `/api/tickets/{id}` | Get a ticket by ID |
+| PUT | `/api/tickets/{id}` | Update a ticket |
+| DELETE | `/api/tickets/{id}` | Delete a ticket |
+| PATCH | `/api/tickets/{id}/assign` | Assign a ticket to an agent |
+| PATCH | `/api/tickets/{id}/status` | Update ticket status |
+| PATCH | `/api/tickets/{id}/priority` | Update ticket priority |
+
+### Comments
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/tickets/{ticketId}/comments` | Add a comment to a ticket |
+| GET | `/api/comments?page=0&size=10` | Get comments (paginated) |
+| GET | `/api/tickets/{ticketId}/comments` | Get comments for a ticket |
+| DELETE | `/api/comments/{id}` | Delete a comment |
+
+> **Note:** These are the routes present in the supplied Bruno collection. Check the application's controller mappings if you change endpoint paths.
+
+## API Testing with Bruno
+
+This repository includes the **HelperDeskManagement API Collection** in OpenCollection YAML format for use with Bruno.
+
+### Collection contents
+
+The collection contains 27 requests across five modules:
+
+- User Management — 5 requests
+- Team Management — 5 requests
+- Category Management — 5 requests
+- Ticket Management — 8 requests
+- Comment Management — 4 requests
+
+### How to open the collection
+
+1. Install [Bruno](https://www.usebruno.com/downloads).
+2. Clone this repository.
+3. Open Bruno.
+4. Choose **Open Collection**.
+5. Select the collection directory containing `opencollection.yml` (for example, `bruno/` if you place the collection there).
+6. Start the Spring Boot application.
+7. Run the requests from Bruno.
+
+The collection currently uses this local base URL:
 
 ```text
-src
- ├── main
- │    ├── java
- │    │    └── in
- │    │         └── helperdesk
- │    │              ├── controller
- │    │              ├── service
- │    │              ├── repository
- │    │              ├── entity
- │    │              ├── dto
- │    │              ├── exception
- │    │              └── HelperdeskAndTicketManagementSystemApplication.java
- │    │
- │    └── resources
- │         └── application.properties
- │
- └── test
-      └── java
+http://localhost:8080
 ```
 
-*Package and folder names may vary according to the current source code.*
+### Suggested request order
 
-## ⚙️ Getting Started
+Some requests depend on records created by earlier requests. For a fresh database, use this order:
 
-Follow these steps to run the project locally.
+1. Create a team.
+2. Create users and assign them to an existing team.
+3. Create ticket categories.
+4. Create tickets using valid category and user IDs.
+5. Assign tickets to support agents.
+6. Update ticket status or priority.
+7. Add and retrieve ticket comments.
+
+The sample requests contain example record IDs. If your database has different IDs, update the IDs in the relevant Bruno requests before running them.
+
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have installed:
+Make sure the following are installed:
 
-- Java JDK 25
+- JDK 25
 - Maven
 - PostgreSQL
+- Bruno (for API testing)
 - Eclipse IDE or another Java IDE
-- Postman (for API testing)
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/mayanksoni1101/HelperdeskAndTicketManagementSystem.git
 ```
 
-### 2. Navigate to the Project
+### 2. Open the project
 
-```bash
-cd HelperdeskAndTicketManagementSystem
-```
+Open the cloned project in Eclipse as an existing Maven project, or open it in your preferred Java IDE.
 
-### 3. Create the PostgreSQL Database
+### 3. Create the database
 
-Open PostgreSQL and execute:
+Create a PostgreSQL database:
 
 ```sql
 CREATE DATABASE helperdesk_db;
 ```
 
-### 4. Configure Database Connection
+### 4. Configure database credentials
 
-Update `src/main/resources/application.properties`.
+Configure the following properties in `src/main/resources/application.properties`:
 
 ```properties
 spring.application.name=HelperdeskAndTicketManagementSystem
@@ -159,132 +258,53 @@ spring.application.name=HelperdeskAndTicketManagementSystem
 spring.datasource.url=jdbc:postgresql://localhost:5432/helperdesk_db
 spring.datasource.username=${DB_USERNAME}
 spring.datasource.password=${DB_PASSWORD}
-
 spring.datasource.driver-class-name=org.postgresql.Driver
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
-Configure `DB_USERNAME` and `DB_PASSWORD` as environment variables in your IDE or operating system.
+Set `DB_USERNAME` and `DB_PASSWORD` in your operating system or IDE run configuration. Do not commit real database passwords to GitHub.
 
-### 5. Run the Application
+## Running the Application
 
-Using Maven:
+Run the application using Maven:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Or run the main application class directly from Eclipse.
+Alternatively, run the main Spring Boot application class from your IDE.
 
-## 📡 API Testing
+Make sure PostgreSQL is running and the configured database is available before starting the application.
 
-You can test the REST APIs using **Postman**.
+## API Documentation
 
-The application supports HTTP operations such as:
-
-| HTTP Method | Operation |
-|---|---|
-| GET | Retrieve records |
-| POST | Create records |
-| PUT | Update records |
-| PATCH | Partially update records |
-| DELETE | Delete records |
-
-Refer to the controller mappings for the exact API endpoints and request formats.
-
-## 📖 API Documentation
-
-The project includes Springdoc OpenAPI for API documentation.
-
-Once the application is running, try:
+If Springdoc OpenAPI is enabled and the application is running, open:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-## 🧪 API Testing with Bruno
+## Future Enhancements
 
-This project uses **[Bruno](https://www.usebruno.com/)** for developing, organizing, and testing REST APIs.
-
-The Bruno API collection is included in this repository, allowing developers to import and execute API requests directly.
-
-### 📁 API Collection Structure
-
-The collection contains 27 API requests organized around the following modules:
-
-| Module | Available Operations |
-|---|---|
-| User Management | Create, Read, Update, Delete |
-| Team Management | Create, Read, Update, Delete |
-| Category Management | Create, Read, Update, Delete |
-| Ticket Management | Create, Read, Update, Delete, Assign, Update Status, Update Priority |
-| Comment Management | Create, Read, Read by Ticket ID, Delete |
-
-### 🚀 How to Import the Collection
-
-1. Install [Bruno](https://www.usebruno.com/downloads).
-2. Clone this GitHub repository.
-3. Open Bruno.
-4. Select **Open Collection**.
-5. Browse to the `bruno` collection directory.
-6. Open the `HelperDeskManagement API Collection`.
-7. Start the Spring Boot application.
-8. Execute the API requests.
-
-### ⚙️ API Configuration
-
-The current collection uses the following local API base URL:
-
-```text
-http://localhost:8080
-```
-
-Make sure the Spring Boot application is running before executing requests.
-
-### 📝 Testing Notes
-
-- Some requests depend on existing database records.
-- Create the required users, teams, and categories before creating tickets.
-- Use valid database IDs when testing update, delete, assignment, and comment operations.
-- Pagination is supported by the collection's list requests.
-
-
-
-## 🎯 Learning Objectives
-
-Through this project, I am working on:
-
-- Building RESTful APIs using Spring Boot.
-- Implementing layered application architecture.
-- Understanding entity relationships using JPA and Hibernate.
-- Working with PostgreSQL databases.
-- Implementing DTOs and request validation.
-- Creating custom exceptions and global exception handling.
-- Implementing pagination.
-- Managing ticket assignment and business logic.
-- Testing APIs using Postman.
-
-## 🔮 Future Enhancements
+Potential improvements planned for the project:
 
 - Spring Security integration.
 - JWT-based authentication and authorization.
 - Role-based access control.
-- Ticket filtering and searching.
+- Ticket search and filtering.
 - Email notifications.
-- Docker-based deployment.
-- Unit and integration testing.
+- Docker-based application setup.
+- Unit and integration test coverage.
 - Cloud deployment.
 
-## 👨‍💻 Developer
+## Author
 
 **Mayank Soni**
 
-Aspiring Java Backend Developer
-
-**GitHub:** [mayanksoni1101](https://github.com/mayanksoni1101)
+GitHub: [mayanksoni1101](https://github.com/mayanksoni1101)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository and share your feedback!
+If you find this project useful or have suggestions, feel free to explore the repository and share your feedback.
