@@ -24,4 +24,11 @@ public class GlobalExceptionHandler {
 	public ApiResponse<String> handleDuplicateEmail(DuplicateEmailException e){
 		return new ApiResponse<String>(HttpStatus.BAD_REQUEST.value(), Instant.now(), e.getMessage(), null);
 	}
+	
+	//IllegalAgentException
+	@ExceptionHandler(IllegalAgentException.class)
+	@ResponseStatus(code = HttpStatus.BAD_REQUEST)
+	public ApiResponse<String> handleIllegalAgent(IllegalAgentException e){
+		return new ApiResponse<String>(HttpStatus.BAD_REQUEST.value(), Instant.now(), e.getMessage(), null);
+	}
 }
