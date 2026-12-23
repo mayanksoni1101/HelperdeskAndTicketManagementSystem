@@ -1,14 +1,24 @@
 package in.helperdesk.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import in.helperdesk.dto.AssignTicketRequest;
 import in.helperdesk.dto.TicketRequest;
 import in.helperdesk.dto.TicketResponse;
+import in.helperdesk.dto.TicketStatusRequest;
 import in.helperdesk.service.TicketService;
 
 @RestController
@@ -26,4 +36,37 @@ public class TicketController {
 		return ticketService.addTicket(ticketRequest);
 	}
 	
+	@GetMapping
+	@ResponseStatus(code = HttpStatus.FOUND)
+	public ApiResponse<List<TicketResponse>> fetchAllTickets(@RequestParam int page , @RequestParam int size){
+		return ticketService.getAllTickets(page , size);
+	}
+	
+	@GetMapping("/{id}")
+	@ResponseStatus(code = HttpStatus.FOUND)
+	public ApiResponse<TicketResponse> fetchTicketById(@PathVariable Long id){
+		return ticketService.getTicketById(id);
+	}
+	
+	@PutMapping("/{id}")
+	@ResponseStatus(code = HttpStatus.OK)
+	public ApiResponse<TicketResponse> updateTicketById(@PathVariable Long id , @RequestBody TicketRequest ticketRequest){
+		return ticketService.updateTicketById(id,ticketRequest);
+	}
+	
+	@PatchMapping("/{id}/status")
+	public ApiResponse<TicketResponse> updateTicketStatusById(@PathVariable Long id , @RequestBody TicketStatusRequest ticketStatusRequest){
+		return ticketService.updateTicketStatusById(id, ticketStatusRequest);
+	}
+	
+	@PatchMapping("/{id}/assign")
+	public ApiResponse<TicketResponse> updateTicketAssignedTo(@PathVariable Long id , @RequestBody AssignTicketRequest assignTicketRequest){
+		return ticketService.updateTicketAssignedTo(id,assignTicketRequest);
+	}
+	
+	@DeleteMapping("/{id}")
+	@ResponseStatus(code = HttpStatus.GONE)
+	public ApiResponse<TicketResponse> removeTickeyById(@PathVariable Long id){
+		return ticketService.deleteTicketById(id);
+	}
 }

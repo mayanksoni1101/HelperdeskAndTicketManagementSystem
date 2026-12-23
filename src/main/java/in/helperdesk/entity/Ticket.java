@@ -39,7 +39,8 @@ public class Ticket {
 	private TicketPriority priority;
 	
 	@Enumerated(value = EnumType.STRING)
-	private TicketStatus status;
+	@Column(nullable = false)
+	private TicketStatus status = TicketStatus.OPEN;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by", nullable = false)
