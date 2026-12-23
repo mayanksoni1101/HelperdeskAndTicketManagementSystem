@@ -36,7 +36,7 @@ public class CategoryController {
 	
 	@GetMapping
 	@ResponseStatus(code = HttpStatus.FOUND)
-	public ApiResponse<List<CategoryResponse>> fetchAllCategories(@RequestParam int page , @RequestParam int size){
+	public ApiResponse<List<CategoryResponse>> fetchAllCategories(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size){
 		return categoryService.getAllCategories(page , size);
 	}
 	

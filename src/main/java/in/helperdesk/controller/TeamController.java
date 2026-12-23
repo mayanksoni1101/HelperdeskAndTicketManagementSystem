@@ -37,7 +37,7 @@ public class TeamController {
 	
 	@GetMapping
 	@ResponseStatus(code = HttpStatus.FOUND)
-	public ApiResponse<List<TeamResponse>> fetchAllTeams(@RequestParam int page , @RequestParam int size){
+	public ApiResponse<List<TeamResponse>> fetchAllTeams(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size){
 		return teamService.getAllTeams(page , size);
 	}
 	

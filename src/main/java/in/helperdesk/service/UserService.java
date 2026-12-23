@@ -91,8 +91,10 @@ public class UserService {
 		User user = optionalResponse.get();
 		user.setName(userRequest.name());
 		user.setRole(userRequest.role());
-		Optional<Team> teamOptinal = teamRepository.findById(userRequest.teamId());
-		Team team = teamOptinal.get();
+		Team team = teamRepository.findById(userRequest.teamId())
+			    .orElseThrow(() -> new NotFoundException(
+			        "Team not found with id: " + userRequest.teamId()
+			    ));
 		user.setTeam(team);
 		if (userRepository.existsByEmailAndIdNot(
 		        userRequest.email().trim(), id)) {

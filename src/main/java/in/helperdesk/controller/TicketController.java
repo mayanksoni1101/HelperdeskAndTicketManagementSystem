@@ -40,7 +40,7 @@ public class TicketController {
 	
 	@GetMapping
 	@ResponseStatus(code = HttpStatus.FOUND)
-	public ApiResponse<List<TicketResponse>> fetchAllTickets(@RequestParam int page , @RequestParam int size){
+	public ApiResponse<List<TicketResponse>> fetchAllTickets(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size){
 		return ticketService.getAllTickets(page , size);
 	}
 	

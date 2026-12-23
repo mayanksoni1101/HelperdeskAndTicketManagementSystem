@@ -36,7 +36,7 @@ public class UserController {
 	
 	@ResponseStatus(code = HttpStatus.FOUND)
 	@GetMapping
-	public ApiResponse<List<UserResponse>> fetchAllUsers(@RequestParam int page , @RequestParam int size){
+	public ApiResponse<List<UserResponse>> fetchAllUsers(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size){
 		return userService.getAllUsers(page , size);
 	}
 	

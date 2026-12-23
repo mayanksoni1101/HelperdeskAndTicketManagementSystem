@@ -35,7 +35,7 @@ public class CommentController {
 	
 	@GetMapping("/comments")
 	@ResponseStatus(code = HttpStatus.FOUND)
-	public ApiResponse<List<CommentResponse>> fetchAllComments(@RequestParam int page , @RequestParam int size){
+	public ApiResponse<List<CommentResponse>> fetchAllComments(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size){
 		return commentService.getAllComments(page , size);
 	}
 	
