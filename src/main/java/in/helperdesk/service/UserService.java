@@ -93,6 +93,9 @@ public class UserService {
 		Optional<Team> teamOptinal = teamRepository.findById(userRequest.teamId());
 		Team team = teamOptinal.get();
 		user.setTeam(team);
+		if(userRepository.existsByEmail(userRequest.email().trim())) {
+			throw new DuplicateEmailException("User with email : " + userRequest.email().trim() + " already exits !!!");
+		}
 		user.setEmail(userRequest.email());
 		userRepository.save(user);
 		return new ApiResponse<UserResponse>(HttpStatus.OK.value(), Instant.now(), "User with id : " + id + " is updated Successfully...", mapToUserResponse(user));

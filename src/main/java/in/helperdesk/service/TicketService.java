@@ -19,6 +19,7 @@ import in.helperdesk.dto.TicketStatusRequest;
 import in.helperdesk.entity.Category;
 import in.helperdesk.entity.Ticket;
 import in.helperdesk.entity.User;
+import in.helperdesk.enums.UserRole;
 import in.helperdesk.exception.NotFoundException;
 import in.helperdesk.repository.CategoryRepository;
 import in.helperdesk.repository.TicketRepository;
@@ -139,6 +140,10 @@ public class TicketService {
 		Optional<User> agent = userRepository.findById(assignTicketRequest.agentId());
 		if(agent.isEmpty()) {
 			throw new NotFoundException("Agent with id : " + id + " not found !!!");
+		}
+		if (agent.get().getRole() != UserRole.SUPPORT_AGENT) {
+		    throw new IllegalArgumentException(
+		        "Only agents can be assigned to tickets");
 		}
 		Ticket ticket = response.get();
 		ticket.setAssignedTo(agent.get());

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import in.helperdesk.dto.TeamRequest;
 import in.helperdesk.dto.TeamResponse;
 import in.helperdesk.service.TeamService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/teams")
@@ -30,7 +31,7 @@ public class TeamController {
 	
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
-	public ApiResponse<TeamResponse> addTeam(@RequestBody TeamRequest teamRequest) {
+	public ApiResponse<TeamResponse> addTeam(@Valid @RequestBody TeamRequest teamRequest) {
 		return teamService.registerTeam(teamRequest);
 	}
 	
@@ -48,7 +49,7 @@ public class TeamController {
 	
 	@PutMapping("/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public ApiResponse<TeamResponse> updateTeam(@PathVariable Long id , @RequestBody TeamRequest teamRequest){
+	public ApiResponse<TeamResponse> updateTeam(@PathVariable Long id ,@Valid @RequestBody TeamRequest teamRequest){
 		return teamService.updateTeam(id , teamRequest);
 	}
 	

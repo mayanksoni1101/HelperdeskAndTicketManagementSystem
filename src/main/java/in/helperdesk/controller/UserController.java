@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import in.helperdesk.dto.UserRequest;
 import in.helperdesk.dto.UserResponse;
 import in.helperdesk.service.UserService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/users")
@@ -29,7 +30,7 @@ public class UserController {
 	
 	@ResponseStatus(code = HttpStatus.CREATED)
 	@PostMapping
-	public ApiResponse<UserResponse> addUser(@RequestBody UserRequest userRequest) {
+	public ApiResponse<UserResponse> addUser(@Valid @RequestBody UserRequest userRequest) {
 		return userService.registerUser(userRequest);
 	}
 	
@@ -47,7 +48,7 @@ public class UserController {
 	
 	@PutMapping("/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public ApiResponse<UserResponse> updateUser(@PathVariable Long id , @RequestBody UserRequest userRequest){
+	public ApiResponse<UserResponse> updateUser(@PathVariable Long id ,@Valid  @RequestBody UserRequest userRequest){
 		return userService.updateUser(id , userRequest);
 	}
 	

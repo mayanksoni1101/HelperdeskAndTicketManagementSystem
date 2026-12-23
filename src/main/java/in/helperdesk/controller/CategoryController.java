@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import in.helperdesk.dto.CategoryRequest;
 import in.helperdesk.dto.CategoryResponse;
 import in.helperdesk.service.CategoryService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/categories")
@@ -29,7 +30,7 @@ public class CategoryController {
 	
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
-	public ApiResponse<CategoryResponse> addCategory(@RequestBody CategoryRequest categoryRequest){
+	public ApiResponse<CategoryResponse> addCategory(@Valid @RequestBody CategoryRequest categoryRequest){
 		return categoryService.addCategory(categoryRequest);
 	}
 	
@@ -47,7 +48,7 @@ public class CategoryController {
 	
 	@PutMapping("/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public ApiResponse<CategoryResponse> updateCategoryById(@PathVariable Long id , @RequestBody CategoryRequest categoryRequest){
+	public ApiResponse<CategoryResponse> updateCategoryById(@PathVariable Long id ,@Valid @RequestBody CategoryRequest categoryRequest){
 		return categoryService.updateCategoryById(id , categoryRequest);
 	}
 	

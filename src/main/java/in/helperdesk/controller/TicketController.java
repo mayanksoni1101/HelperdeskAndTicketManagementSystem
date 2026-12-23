@@ -21,6 +21,7 @@ import in.helperdesk.dto.TicketRequest;
 import in.helperdesk.dto.TicketResponse;
 import in.helperdesk.dto.TicketStatusRequest;
 import in.helperdesk.service.TicketService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -33,7 +34,7 @@ public class TicketController {
 	
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
-	public ApiResponse<TicketResponse> addTicket(@RequestBody TicketRequest ticketRequest){
+	public ApiResponse<TicketResponse> addTicket(@Valid @RequestBody TicketRequest ticketRequest){
 		return ticketService.addTicket(ticketRequest);
 	}
 	
@@ -51,23 +52,23 @@ public class TicketController {
 	
 	@PutMapping("/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public ApiResponse<TicketResponse> updateTicketById(@PathVariable Long id , @RequestBody TicketRequest ticketRequest){
+	public ApiResponse<TicketResponse> updateTicketById(@PathVariable Long id ,@Valid @RequestBody TicketRequest ticketRequest){
 		return ticketService.updateTicketById(id,ticketRequest);
 	}
 	
 	@PatchMapping("/{id}/status")
-	public ApiResponse<TicketResponse> updateTicketStatusById(@PathVariable Long id , @RequestBody TicketStatusRequest ticketStatusRequest){
+	public ApiResponse<TicketResponse> updateTicketStatusById(@PathVariable Long id ,@Valid @RequestBody TicketStatusRequest ticketStatusRequest){
 		return ticketService.updateTicketStatusById(id, ticketStatusRequest);
 	}
 	
 	@PatchMapping("/{id}/assign")
-	public ApiResponse<TicketResponse> updateTicketAssignedTo(@PathVariable Long id , @RequestBody AssignTicketRequest assignTicketRequest){
+	public ApiResponse<TicketResponse> updateTicketAssignedTo(@PathVariable Long id ,@Valid @RequestBody AssignTicketRequest assignTicketRequest){
 		return ticketService.updateTicketAssignedTo(id,assignTicketRequest);
 	}
 	
 	@PatchMapping("/{id}/priority")
 	@ResponseStatus(code = HttpStatus.OK)
-	public ApiResponse<TicketResponse> updateTicketPriorityById(@PathVariable Long id , @RequestBody TicketPriorityRequest ticketPriorityRequest){
+	public ApiResponse<TicketResponse> updateTicketPriorityById(@PathVariable Long id ,@Valid @RequestBody TicketPriorityRequest ticketPriorityRequest){
 		return ticketService.updateTicketPriorityById(id,ticketPriorityRequest);
 	}
 	

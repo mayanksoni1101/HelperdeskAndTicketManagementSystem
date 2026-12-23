@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import in.helperdesk.dto.CommentRequest;
 import in.helperdesk.dto.CommentResponse;
 import in.helperdesk.service.CommentService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api")
@@ -28,7 +29,7 @@ public class CommentController {
 	
 	@PostMapping("/tickets/{ticketId}/comments")
 	@ResponseStatus(code = HttpStatus.CREATED)
-	public ApiResponse<CommentResponse> addComment(@PathVariable Long ticketId , @RequestBody CommentRequest commentRequest){
+	public ApiResponse<CommentResponse> addComment(@PathVariable Long ticketId ,@Valid @RequestBody CommentRequest commentRequest){
 		return commentService.addNewComment(ticketId , commentRequest);
 	}
 	
