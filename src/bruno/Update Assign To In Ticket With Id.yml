@@ -1,0 +1,22 @@
+info:
+  name: Update Assign To In Ticket With Id
+  type: http
+  seq: 22
+
+http:
+  method: PATCH
+  url: http://localhost:8080/api/tickets/3/assign
+  body:
+    type: json
+    data: |-
+      {
+        "agentId" : 6
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

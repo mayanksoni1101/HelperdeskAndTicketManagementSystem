@@ -1,0 +1,26 @@
+info:
+  name: Update Ticket By Id
+  type: http
+  seq: 20
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/tickets/3
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Updated Sample Ticket2",
+        "description": "Description of Updated ticket2...",
+        "priority": "HIGH",
+        "categoryId": 1,
+        "createdById": 4
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

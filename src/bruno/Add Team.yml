@@ -1,0 +1,23 @@
+info:
+  name: Add Team
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/api/teams
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "Software Support",
+        "description" : "Team to handle Software Complaints..."
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

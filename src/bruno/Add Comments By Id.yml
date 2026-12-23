@@ -1,0 +1,23 @@
+info:
+  name: Add Comments By Id
+  type: http
+  seq: 23
+
+http:
+  method: POST
+  url: http://localhost:8080/api/tickets/3/comments
+  body:
+    type: json
+    data: |-
+      {
+        "comment": "Hello from Mayank Soni.",
+        "userId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

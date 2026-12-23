@@ -1,0 +1,23 @@
+info:
+  name: Add Category
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: http://localhost:8080/api/categories
+  body:
+    type: json
+    data: |-
+      {
+        "name" : "Hardware Issue",
+        "description" : "SSD is crashing."
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,22 @@
+info:
+  name: Update Priority Of Ticket By Id
+  type: http
+  seq: 27
+
+http:
+  method: PATCH
+  url: http://localhost:8080/api/tickets/1/priority
+  body:
+    type: json
+    data: |-
+      {
+        "priority": "CRITICAL"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
