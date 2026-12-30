@@ -285,6 +285,32 @@ If Springdoc OpenAPI is enabled and the application is running, open:
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
+## Frontend Integration
+
+This backend pairs with the companion **React + Vite** frontend repository: **[Helperdesk_Frontend](https://github.com/mayanksoni1101/Helperdesk_Frontend)**.
+
+### Key Frontend Capabilities
+- **Tickets Dashboard:** KPI summary cards, pagination, and live filtering by status and priority via `GET /api/tickets/filter`.
+- **Create Ticket:** Form dynamically populated with live Categories and Users from the backend.
+- **Ticket Detail View:** Status updates, agent assignment, and comment CRUD.
+- **Admin Panel:** Tabbed CRUD interface for managing Users, Teams, and Categories with error banners for foreign key constraints.
+
+### CORS Configuration
+To allow requests from the local Vite dev server (`http://localhost:5173`), ensure `CorsConfig.java` allows that origin along with `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `OPTIONS` on `/api/**`.
+
+### Running Both Together Locally
+1. Start the **Spring Boot backend** (`http://localhost:8080`):
+   ```bash
+   .\mvnw.cmd spring-boot:run
+   ```
+2. In a separate terminal, clone and start the **React frontend** (`http://localhost:5173`):
+   ```bash
+   git clone [https://github.com/mayanksoni1101/Helperdesk_Frontend.git](https://github.com/mayanksoni1101/Helperdesk_Frontend.git)
+   cd Helperdesk_Frontend
+   npm install
+   npm run dev
+   ```
+3. Open `http://localhost:5173` in your browser.
 
 ## Future Enhancements
 
