@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import in.helperdesk.controller.ApiResponse;
 import in.helperdesk.dto.AssignTicketRequest;
@@ -19,6 +20,8 @@ import in.helperdesk.dto.TicketStatusRequest;
 import in.helperdesk.entity.Category;
 import in.helperdesk.entity.Ticket;
 import in.helperdesk.entity.User;
+import in.helperdesk.enums.TicketPriority;
+import in.helperdesk.enums.TicketStatus;
 import in.helperdesk.enums.UserRole;
 import in.helperdesk.exception.IllegalAgentException;
 import in.helperdesk.exception.NotFoundException;
@@ -74,7 +77,7 @@ public class TicketService {
 	}
 
 
-	public ApiResponse<List<TicketResponse>> getAllTickets(int page, int size) {
+	public ApiResponse<List<TicketResponse>> getAllTickets(@RequestParam(defaultValue = "0") int page , @RequestParam(defaultValue = "10") int size) {
 		Page<Ticket> response = ticketRepository.findAll(PageRequest.of(page, size));
 		List<TicketResponse> tickets = new ArrayList<TicketResponse>();
 		for(Ticket ticket : response.getContent()) {
@@ -162,5 +165,33 @@ public class TicketService {
 		ticket.setPriority(ticketPriorityRequest.priority());
 		ticketRepository.save(ticket);
 		return new ApiResponse<TicketResponse>(HttpStatus.OK.value(), Instant.now(), "Priority changed for ticket with id : " + id, mapToTicketResponse(ticket));
+	}
+
+
+	public ApiResponse<List<TicketResponse>> getTicketByStatusAndPriority(
+	        TicketStatus status, TicketPriority priority) {
+
+	    List<Ticket> response;
+
+	    if (status != null && priority != null) {
+	        response = ticketRepository.findByStatusAndPriority(status, priority);
+	    } else if (status != null) {
+	        response = ticketRepository.findByStatus(status);
+	    } else if (priority != null) {
+	        response = ticketRepository.findByPriority(priority);
+	    } else {
+	        response = ticketRepository.findAll();
+	    }
+
+	    List<TicketResponse> tickets = response.stream()
+	            .map(this::mapToTicketResponse)
+	            .toList();
+
+	    return new ApiResponse<>(
+	            HttpStatus.OK.value(),
+	            Instant.now(),
+	            "Filtered Tickets.",
+	            tickets
+	    );
 	}
 }

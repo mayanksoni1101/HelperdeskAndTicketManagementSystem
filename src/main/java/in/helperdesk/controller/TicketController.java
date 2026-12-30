@@ -20,6 +20,8 @@ import in.helperdesk.dto.TicketPriorityRequest;
 import in.helperdesk.dto.TicketRequest;
 import in.helperdesk.dto.TicketResponse;
 import in.helperdesk.dto.TicketStatusRequest;
+import in.helperdesk.enums.TicketPriority;
+import in.helperdesk.enums.TicketStatus;
 import in.helperdesk.service.TicketService;
 import jakarta.validation.Valid;
 
@@ -76,5 +78,13 @@ public class TicketController {
 	@ResponseStatus(code = HttpStatus.GONE)
 	public ApiResponse<TicketResponse> removeTickeyById(@PathVariable Long id){
 		return ticketService.deleteTicketById(id);
+	}
+	
+	@GetMapping("/filter")
+	@ResponseStatus(code = HttpStatus.FOUND)
+	public ApiResponse<List<TicketResponse>> getAllTickets(
+	    @RequestParam(required = false) TicketStatus status,
+	    @RequestParam(required = false) TicketPriority priority) {
+			return ticketService.getTicketByStatusAndPriority(status , priority);
 	}
 }
